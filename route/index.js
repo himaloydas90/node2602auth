@@ -4,6 +4,7 @@ const api = process.env.BASE_URL || '/node-api/v1';
 const apiRoute = require('./api')
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('../swagger-output.json');
+const port = process.env.PORT || 3000;
 
 router.use(api, apiRoute)
 swaggerDocument.basePath = api;
@@ -38,7 +39,7 @@ router.use('/api-docs', swaggerUi.serve);
 router.get('/api-docs', swaggerUi.setup(swaggerDocument));
 
 router.use((req, res) => {
-   res.send("no api found in this route");
+   res.send(`<h1> application is running on http://localhost:${port}</h1>`)
 });
 
 module.exports = router
